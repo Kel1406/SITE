@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<title>Enxoval dos Noivos</title>
+	<link rel="stylesheet" href="styles.css">
+	<!-- favicon inline (SVG) e meta tema -->
+	<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%235a2d12'/%3E%3Ctext x='50' y='58' font-size='50' text-anchor='middle' fill='%23fffaf6' font-family='Arial'%3E%E2%9D%A4%3C/text%3E%3C/svg%3E">
+	<meta name="theme-color" content="#8a4f2e">
+	<style>
+		:root{
+			/* paleta: marrons mais fortes */
+			--wood-1: #efe6dd; /* claro, fundo suave */
+			--wood-2: #b78558; /* médio forte */
+			--wood-3: #8a4f2e; /* marrom mais profundo */
+			--wood-4: #5a2d12; /* acento escuro */
+			--card: #fffaf6;   /* cartão levemente quente */
+			--muted: #6b4b3a;  /* texto secundário */
+		}
+
+		.hero-inner{
+			max-width:1100px;
+			margin:0 auto;
+			text-align:center;
+		}
+
+		body{
+			background: linear-gradient(180deg,var(--wood-1), #fff);
+			color: var(--wood-4);
+			font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+		}
+
+		.hero{
+			padding:48px 16px;
+			background: linear-gradient(90deg, var(--wood-2), var(--wood-3));
+			color: var(--card);
+			box-shadow: inset 0 -20px 40px rgba(0,0,0,0.06);
+		}
+		.hero-inner h1{font-family: Georgia, "Times New Roman", serif; font-weight:600}
+		.hero p{opacity:0.95;margin-top:8px;color: rgba(255,255,255,0.92)}
+
+		.container{
+			max-width:1100px;
+			margin:-40px auto 64px;
+			padding:16px;
+			display:grid;
+			gap:20px;
+			grid-template-columns:1fr;
+		}
+
+		.card{
+			background: var(--card);
+			border-radius:10px;
+			padding:18px;
+			box-shadow: 0 6px 18px rgba(90,45,18,0.06);
+			border: 1px solid rgba(90,45,18,0.06);
+		}
+
+		/* grade de produtos: agora 4 colunas */
+		.grid{
+			display:grid;
+			grid-template-columns:repeat(4,1fr);
+			gap:16px;
+			margin-top:12px;
+		}
+		.product{
+			background: linear-gradient(180deg, rgba(235,218,204,0.95), rgba(245,235,225,0.95));
+			border-radius:8px;
+			padding:14px;
+			min-height:110px;
+			display:flex;
+			align-items:center;
+			justify-content:center;
+			cursor:pointer;
+			transition:transform .15s ease, box-shadow .15s ease;
+			outline: none;
+			border:1px solid rgba(90,45,18,0.10);
+		}
+		.product:focus, .product:hover{
+			transform:translateY(-4px);
+			box-shadow:0 12px 28px rgba(90,45,18,0.10);
+		}
+		.product .label{
+			display:inline-block;
+			font-weight:700;
+			color:var(--wood-4);
+			background: rgba(90,45,18,0.08);
+			padding:6px 10px;
+			border-radius:999px;
+		}
+
+		.panel{
+			position:fixed;
+			right:-420px;
+			top:0;
+			height:100%;
+			width:380px;
+			max-width:92%;
+			background:var(--card);
+			box-shadow:-12px 20px 40px rgba(0,0,0,0.12);
+			transition:right .28s ease;
+			z-index:50;
+			padding:20px;
+			border-top-left-radius:10px;
+			border-bottom-left-radius:10px;
+			border-left: 4px solid var(--wood-3);
+		}
+		/* botão de fechar: mover para o canto direito e evitar sobreposição */
+		.close-btn{
+			position:absolute;
+			right:12px;
+			top:12px;
+			background:transparent;
+			border:none;
+			font-size:28px;
+			cursor:pointer;
+			color:var(--muted);
+			z-index:60;
+		}
+
+		/* cria espaçamento superior extra para o conteúdo do painel (evita que o título fique atrás do botão) */
+		.panel .panel-content{
+			padding-top:36px;
+		}
+
+		.subtitle{color:var(--muted);margin:0}
+
+		@media (max-width:900px){
+			.grid{grid-template-columns:repeat(3,1fr)}
+		}
+		@media (max-width:560px){
+			.grid{grid-template-columns:1fr}
+			.container{margin-top:12px}
+			.hero{padding:28px 12px}
+		}
+	</style>
+</head>
+<body>
+	<header class="hero">
+		<div class="hero-inner">
+			<h1>Bem-vindos ao nosso enxoval</h1>
+			<p>Obrigados por fazer parte deste momento tão especial.</p>
+		</div>
+	</header>
+
+	<main class="container">
+		<section id="noivos" class="card">
+			<h2>Mensagem dos noivos</h2>
+			<p>Olá! Estamos muito felizes com sua visita. Aqui está nossa seleção de itens que vão nos ajudar a começar esta nova etapa juntos. Em breve atualizaremos com links e especificações detalhadas para cada item.</p>
+		</section>
+
+		<section id="registros" class="card">
+			<h2>Lista de Produtos</h2>
+			<p class="subtitle">Clique em um bloco para ver especificações e onde comprar.</p>
+
+			<!-- busca / filtragem -->
+			<form class="search-bar" role="search" onsubmit="return false;">
+				<label for="productSearch" class="sr-only">Pesquisar produtos</label>
+				<input id="productSearch" type="search" placeholder="Pesquisar produtos..." aria-describedby="searchLive" />
+			</form>
+			<div id="searchLive" class="sr-only" aria-live="polite"></div>
+
+			<!-- barra de categorias gerada via JS -->
+			<nav class="category-bar" id="categoryBar" aria-label="Categorias de produtos"></nav>
+
+			<!-- grade vazia: produtos serão gerados dinamicamente em scripts.js -->
+			<div class="grid" id="productsGrid">
+				<!-- produtos gerados dinamicamente -->
+			</div>
+		</section>
+
+		<section id="creditos" class="card">
+			<h2>Créditos</h2>
+			<p>Design e desenvolvimento: Noivos e amigos. Este é um protótipo inicial — créditos e colaboradores podem ser atualizados.</p>
+		</section>
+	</main>
+
+	<!-- Painel/modal de especificações do produto -->
+	<aside id="productPanel" class="panel" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="panelTitle" tabindex="-1">
+		<button id="closePanel" class="close-btn" aria-label="Fechar painel">×</button>
+		<div class="panel-content">
+			<h3 id="panelTitle">Título do Produto</h3>
+			<p id="panelDesc">Especificações e link do produto aparecerão aqui.</p>
+			<p><strong>Link de compra:</strong> <a id="panelLink" href="#" target="_blank" rel="noopener">Nenhum link</a></p>
+		</div>
+	</aside>
+
+	<div id="overlay" class="overlay" hidden></div>
+
+	<script src="scripts.js" defer></script>
+</body>
+</html>
+				<div class="product" tabindex="0" data-title="Batedeira" data-desc="Batedeira para massas e cremes." data-category="Eletrodomésticos" data-link=""><div class="product-inner"><span class="label">Batedeira</span></div></div>
+
+				<div class="product" tabindex="0" data-title="Assadeira" data-desc="Assadeira antiaderente para bolos e assados." data-category="Cozinha" data-link=""><div class="product-inner"><span class="label">Assadeira</span></div></div>
+				<div class="product" tabindex="0" data-title="Forma de Bolo" data-desc="Forma para bolos com acabamento durável." data-category="Cozinha" data-link=""><div class="product-inner"><span class="label">Forma de Bolo</span></div></div>
+				<div class="product" tabindex="0" data-title="Conjunto de Utensílios" data-desc="Espátulas, conchas e utensílios básicos." data-category="Cozinha" data-link=""><div class="product-inner"><span class="label">Conjunto de Utensílios</span></div></div>
+				<div class="product" tabindex="0" data-title="Luminária de Mesa" data-desc="Luminária decorativa para leitura." data-category="Decoração" data-link=""><div class="product-inner"><span class="label">Luminária de Mesa</span></div></div>
+
+				<div class="product" tabindex="0" data-title="Espelho Decorativo" data-desc="Espelho para parede com moldura charmosa." data-category="Decoração" data-link=""><div class="product-inner"><span class="label">Espelho Decorativo</span></div></div>
+				<div class="product" tabindex="0" data-title="Porta-retratos" data-desc="Porta-retratos para fotos especiais." data-category="Decoração" data-link=""><div class="product-inner"><span class="label">Porta-retratos</span></div></div>
+				<div class="product" tabindex="0" data-title="Vaso de Cerâmica" data-desc="Vaso artesanal para plantas e flores." data-category="Decoração" data-link=""><div class="product-inner"><span class="label">Vaso de Cerâmica</span></div></div>
+				<div class="product" tabindex="0" data-title="Vasos de Porcelana" data-desc="Conjunto de vasos delicados para decoração." data-category="Decoração" data-link=""><div class="product-inner"><span class="label">Vasos de Porcelana</span></div></div>
+
+				<div class="product" tabindex="0" data-title="Toalhas de Mesa" data-desc="Toalhas que combinam com a louça e decoração." data-category="Mesa" data-link=""><div class="product-inner"><span class="label">Toalhas de Mesa</span></div></div>
+				<div class="product" tabindex="0" data-title="Sousplat" data-desc="Sousplats para embelezar a mesa posta." data-category="Mesa" data-link=""><div class="product-inner"><span class="label">Sousplat</span></div></div>
+				<div class="product" tabindex="0" data-title="Centro de Mesa" data-desc="Peça central para decorar a mesa nas refeições." data-category="Mesa" data-link=""><div class="product-inner"><span class="label">Centro de Mesa</span></div></div>
+				<div class="product" tabindex="0" data-title="Kit Organizadores" data-desc="Organizadores para armário e gavetas." data-category="Organização" data-link=""><div class="product-inner"><span class="label">Kit Organizadores</span></div></div>
+
+				<div class="product" tabindex="0" data-title="Ferro de Passar" data-desc="Ferro prático com ajuste de temperatura." data-category="Eletrodomésticos" data-link=""><div class="product-inner"><span class="label">Ferro de Passar</span></div></div>
+				<div class="product" tabindex="0" data-title="Cabides de Madeira" data-desc="Cabides resistentes para roupas e casacos." data-category="Organização" data-link=""><div class="product-inner"><span class="label">Cabides de Madeira</span></div></div>
+				<div class="product" tabindex="0" data-title="Caixa Organizadora" data-desc="Caixa para organizar objetos e mantimentos." data-category="Organização" data-link=""><div class="product-inner"><span class="label">Caixa Organizadora</span></div></div>
+				<div class="product" tabindex="0" data-title="Conjunto de Copos para Vinho" data-desc="Taças para vinho com design elegante." data-category="Mesa" data-link=""><div class="product-inner"><span class="label">Conjunto de Copos para Vinho</span></div></div>
+
+				<div class="product" tabindex="0" data-title="Abridor e Saca-rolhas" data-desc="Kit para servir vinhos com praticidade." data-category="Cozinha" data-link=""><div class="product-inner"><span class="label">Abridor e Saca-rolhas</span></div></div>
+				<div class="product" tabindex="0" data-title="Relógio de Parede" data-desc="Relógio funcional para sala ou cozinha." data-category="Decoração" data-link=""><div class="product-inner"><span class="label">Relógio de Parede</span></div></div>
+				<div class="product" tabindex="0" data-title="Caixa de Ferramentas" data-desc="Ferramentas básicas para pequenos reparos." data-category="Ferramentas" data-link=""><div class="product-inner"><span class="label">Caixa de Ferramentas</span></div></div>
+				<div class="product" tabindex="0" data-title="Conjunto de Panelas de Ferro" data-desc="Panelas de ferro para cozinhar com sabor." data-category="Cozinha" data-link=""><div class="product-inner"><span class="label">Conjunto de Panelas de Ferro</span></div></div>
+			</div>
+		</section>
+
+		<section id="creditos" class="card">
+			<h2>Créditos</h2>
+			<p>Design e desenvolvimento: Noivos e amigos. Este é um protótipo inicial — créditos e colaboradores podem ser atualizados.</p>
+		</section>
+	</main>
+
+	<!-- Painel/modal de especificações do produto -->
+	<aside id="productPanel" class="panel" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="panelTitle" tabindex="-1">
+		<button id="closePanel" class="close-btn" aria-label="Fechar painel">×</button>
+		<div class="panel-content">
+			<h3 id="panelTitle">Título do Produto</h3>
+			<p id="panelDesc">Especificações e link do produto aparecerão aqui.</p>
+			<p><strong>Link de compra:</strong> <a id="panelLink" href="#" target="_blank" rel="noopener">Nenhum link</a></p>
+		</div>
+	</aside>
+
+	<div id="overlay" class="overlay" hidden></div>
+
+	<script src="scripts.js" defer></script>
+</body>
+</html>
+</html>
